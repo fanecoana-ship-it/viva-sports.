@@ -1,9 +1,8 @@
 <!DOCTYPE html><html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VIVA Sports</title>
-
-<style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIVA Sports</title><style>
     * {
         box-sizing: border-box;
         margin: 0;
@@ -49,7 +48,7 @@
     }
 
     .menu li:hover,
-    .menu .active {
+    .menu li.active {
         background: #1e3158;
     }
 
@@ -129,6 +128,64 @@
         font-size: 13px;
     }
 
+    .button {
+        background: #35d39a;
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    .button:hover {
+        background: #25bd87;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .student-form {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .student-form input,
+    .student-form select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dce2eb;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    .student-form button {
+        grid-column: 1 / -1;
+    }
+
+    .student {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .student:last-child {
+        border-bottom: none;
+    }
+
+    .student-info strong {
+        font-size: 17px;
+    }
+
+    .student-info small {
+        color: #7c8799;
+    }
+
     @media (max-width: 900px) {
         .cards {
             grid-template-columns: repeat(2, 1fr);
@@ -152,103 +209,269 @@
 
         .main {
             margin-left: 0;
+            padding: 20px;
         }
 
         .cards {
             grid-template-columns: 1fr;
         }
+
+        .student-form {
+            grid-template-columns: 1fr;
+        }
+
+        .student-form button {
+            grid-column: auto;
+        }
     }
 </style>
 
 </head><body><aside class="sidebar">
+
     <div class="logo">
         VIVA <span>Sports</span>
     </div>
 
     <ul class="menu">
-        <li class="active">📊 Dashboard</li>
-        <li>👥 Alunos</li>
+        <li class="active" onclick="mostrarPagina('dashboard', this)">📊 Dashboard</li>
+        <li onclick="mostrarPagina('alunos', this)">👥 Alunos</li>
         <li>🏐 Equipes</li>
         <li>📅 Agenda</li>
         <li>✅ Presença</li>
         <li>💰 Financeiro</li>
     </ul>
+
 </aside>
 
 <main class="main">
 
-    <div class="top">
-        <div>
-            <p>Bem-vindo de volta 👋</p>
-            <h1>Dashboard</h1>
+    <!-- DASHBOARD -->
+
+    <div id="dashboard">
+
+        <div class="top">
+            <div>
+                <p>Bem-vindo de volta 👋</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="profile">
+                Ana Júlia
+            </div>
         </div>
 
-        <div class="profile">
-            Ana Júlia
-        </div>
+        <section class="cards">
+
+            <div class="card">
+                <p>Alunos</p>
+                <h2 id="totalAlunos">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Equipes</p>
+                <h2>3</h2>
+            </div>
+
+            <div class="card">
+                <p>Treinos hoje</p>
+                <h2>6</h2>
+            </div>
+
+            <div class="card">
+                <p>Pagamentos pendentes</p>
+                <h2>4</h2>
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <h2>Próximos treinos</h2>
+
+            <div class="training">
+                <div>
+                    <strong>Vôlei Feminino Sub-16</strong>
+                    <br>
+                    <small>Hoje às 18:00 • Ginásio A</small>
+                </div>
+
+                <span class="tag">Confirmado</span>
+            </div>
+
+            <div class="training">
+                <div>
+                    <strong>Treino Individual</strong>
+                    <br>
+                    <small>Hoje às 19:30 • Quadra 2</small>
+                </div>
+
+                <span class="tag">Confirmado</span>
+            </div>
+
+        </section>
+
     </div>
 
-    <section class="cards">
 
-        <div class="card">
-            <p>Alunos</p>
-            <h2>42</h2>
-        </div>
+    <!-- ALUNOS -->
 
-        <div class="card">
-            <p>Equipes</p>
-            <h2>3</h2>
-        </div>
+    <div id="alunos" class="hidden">
 
-        <div class="card">
-            <p>Treinos hoje</p>
-            <h2>6</h2>
-        </div>
+        <div class="top">
 
-        <div class="card">
-            <p>Pagamentos pendentes</p>
-            <h2>4</h2>
-        </div>
-
-    </section>
-
-    <section class="section">
-
-        <h2>Próximos treinos</h2>
-
-        <div class="training">
             <div>
-                <strong>Vôlei Feminino Sub-16</strong>
-                <br>
-                <small>Hoje às 18:00 • Ginásio A</small>
+                <p>Gestão de atletas</p>
+                <h1>Alunos</h1>
             </div>
 
-            <span class="tag">Confirmado</span>
+            <button class="button" onclick="mostrarCadastro()">
+                + Cadastrar aluno
+            </button>
+
         </div>
 
-        <div class="training">
-            <div>
-                <strong>Treino Individual</strong>
-                <br>
-                <small>Hoje às 19:30 • Quadra 2</small>
+
+        <section id="cadastro" class="section hidden">
+
+            <h2>Novo aluno</h2>
+
+            <div class="student-form">
+
+                <input id="nome" type="text" placeholder="Nome completo">
+
+                <input id="idade" type="number" placeholder="Idade">
+
+                <select id="posicao">
+                    <option value="">Posição</option>
+                    <option>Levantador(a)</option>
+                    <option>Ponteiro(a)</option>
+                    <option>Oposto(a)</option>
+                    <option>Central</option>
+                    <option>Líbero</option>
+                </select>
+
+                <input id="numero" type="number" placeholder="Número da camisa">
+
+                <button class="button" onclick="cadastrarAluno()">
+                    Salvar aluno
+                </button>
+
             </div>
 
-            <span class="tag">Confirmado</span>
-        </div>
+        </section>
 
-        <div class="training">
-            <div>
-                <strong>Equipe Feminina</strong>
-                <br>
-                <small>Amanhã às 17:00 • Ginásio B</small>
+
+        <section class="section">
+
+            <h2>Atletas cadastrados</h2>
+
+            <div id="listaAlunos">
+                <p>Nenhum aluno cadastrado ainda.</p>
             </div>
 
-            <span class="tag">Agendado</span>
-        </div>
+        </section>
 
-    </section>
+    </div>
 
 </main>
 
+
+<script>
+
+    let alunos = [];
+
+    function mostrarPagina(pagina, elemento) {
+
+        document.getElementById("dashboard").classList.add("hidden");
+        document.getElementById("alunos").classList.add("hidden");
+
+        document.getElementById(pagina).classList.remove("hidden");
+
+        document.querySelectorAll(".menu li").forEach(function(item) {
+            item.classList.remove("active");
+        });
+
+        elemento.classList.add("active");
+    }
+
+
+    function mostrarCadastro() {
+
+        document.getElementById("cadastro").classList.remove("hidden");
+
+    }
+
+
+    function cadastrarAluno() {
+
+        const nome = document.getElementById("nome").value;
+        const idade = document.getElementById("idade").value;
+        const posicao = document.getElementById("posicao").value;
+        const numero = document.getElementById("numero").value;
+
+        if (nome === "" || idade === "" || posicao === "") {
+            alert("Preencha nome, idade e posição.");
+            return;
+        }
+
+        alunos.push({
+            nome: nome,
+            idade: idade,
+            posicao: posicao,
+            numero: numero
+        });
+
+        atualizarLista();
+
+        document.getElementById("nome").value = "";
+        document.getElementById("idade").value = "";
+        document.getElementById("posicao").value = "";
+        document.getElementById("numero").value = "";
+
+        document.getElementById("cadastro").classList.add("hidden");
+    }
+
+
+    function atualizarLista() {
+
+        const lista = document.getElementById("listaAlunos");
+
+        lista.innerHTML = "";
+
+        alunos.forEach(function(aluno) {
+
+            const div = document.createElement("div");
+
+            div.className = "student";
+
+            div.innerHTML = `
+                <div class="student-info">
+                    <strong>${aluno.nome}</strong>
+                    <br>
+                    <small>
+                        ${aluno.idade} anos • ${aluno.posicao}
+                        ${aluno.numero ? " • Camisa " + aluno.numero : ""}
+                    </small>
+                </div>
+
+                <span class="tag">Ativo</span>
+            `;
+
+            lista.appendChild(div);
+
+        });
+
+        document.getElementById("totalAlunos").textContent = alunos.length;
+    }
+
+</script>
+
 </body>
-</html>
+</html>   
+  
+ 
+ 
+       
+
+ 
+ 
