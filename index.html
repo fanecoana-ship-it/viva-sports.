@@ -1,1 +1,254 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>VIVA Sports</title>
 
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f4f7fb;
+        color: #172033;
+    }
+
+    .sidebar {
+        width: 240px;
+        min-height: 100vh;
+        background: #101c35;
+        color: white;
+        position: fixed;
+        left: 0;
+        top: 0;
+        padding: 28px 20px;
+    }
+
+    .logo {
+        font-size: 27px;
+        font-weight: bold;
+        margin-bottom: 40px;
+    }
+
+    .logo span {
+        color: #35d39a;
+    }
+
+    .menu {
+        list-style: none;
+    }
+
+    .menu li {
+        padding: 14px 12px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .menu li:hover,
+    .menu .active {
+        background: #1e3158;
+    }
+
+    .main {
+        margin-left: 240px;
+        padding: 35px;
+    }
+
+    .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .top h1 {
+        font-size: 28px;
+    }
+
+    .profile {
+        background: white;
+        padding: 10px 18px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 24px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+    .card p {
+        color: #7c8799;
+        margin-bottom: 10px;
+    }
+
+    .card h2 {
+        font-size: 30px;
+    }
+
+    .section {
+        background: white;
+        margin-top: 25px;
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+    .section h2 {
+        margin-bottom: 20px;
+    }
+
+    .training {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .training:last-child {
+        border-bottom: none;
+    }
+
+    .tag {
+        background: #e5f8f1;
+        color: #15845d;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+        .cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .sidebar {
+            width: 190px;
+        }
+
+        .main {
+            margin-left: 190px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .sidebar {
+            position: static;
+            width: 100%;
+            min-height: auto;
+        }
+
+        .main {
+            margin-left: 0;
+        }
+
+        .cards {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+</head><body><aside class="sidebar">
+    <div class="logo">
+        VIVA <span>Sports</span>
+    </div>
+
+    <ul class="menu">
+        <li class="active">📊 Dashboard</li>
+        <li>👥 Alunos</li>
+        <li>🏐 Equipes</li>
+        <li>📅 Agenda</li>
+        <li>✅ Presença</li>
+        <li>💰 Financeiro</li>
+    </ul>
+</aside>
+
+<main class="main">
+
+    <div class="top">
+        <div>
+            <p>Bem-vindo de volta 👋</p>
+            <h1>Dashboard</h1>
+        </div>
+
+        <div class="profile">
+            Ana Júlia
+        </div>
+    </div>
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Alunos</p>
+            <h2>42</h2>
+        </div>
+
+        <div class="card">
+            <p>Equipes</p>
+            <h2>3</h2>
+        </div>
+
+        <div class="card">
+            <p>Treinos hoje</p>
+            <h2>6</h2>
+        </div>
+
+        <div class="card">
+            <p>Pagamentos pendentes</p>
+            <h2>4</h2>
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Próximos treinos</h2>
+
+        <div class="training">
+            <div>
+                <strong>Vôlei Feminino Sub-16</strong>
+                <br>
+                <small>Hoje às 18:00 • Ginásio A</small>
+            </div>
+
+            <span class="tag">Confirmado</span>
+        </div>
+
+        <div class="training">
+            <div>
+                <strong>Treino Individual</strong>
+                <br>
+                <small>Hoje às 19:30 • Quadra 2</small>
+            </div>
+
+            <span class="tag">Confirmado</span>
+        </div>
+
+        <div class="training">
+            <div>
+                <strong>Equipe Feminina</strong>
+                <br>
+                <small>Amanhã às 17:00 • Ginásio B</small>
+            </div>
+
+            <span class="tag">Agendado</span>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
